@@ -16,9 +16,9 @@ import (
 //go:embed package.json
 var packageJSON []byte
 
-const latestReleasePage = "https://github.com/chamuka-inc/waypoint/releases/latest"
-const releasePageBase = "https://github.com/chamuka-inc/waypoint/releases/tag/"
-const releaseTagPath = "/chamuka-inc/waypoint/releases/tag/"
+const latestReleasePage = "https://github.com/chamuka-labs/chamuka-waypoint/releases/latest"
+const releasePageBase = "https://github.com/chamuka-labs/chamuka-waypoint/releases/tag/"
+const releaseTagPath = "/chamuka-labs/chamuka-waypoint/releases/tag/"
 
 var releaseVersionPattern = regexp.MustCompile(`^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z.-]+))?$`)
 

@@ -1,4 +1,4 @@
-module github.com/chamuka-inc/waypoint
+module github.com/chamuka-labs/chamuka-waypoint
 
 go 1.25.0
 

@@ -2,14 +2,15 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { UpdateInfo } from '../src/types.js';
 
-const endpoint = 'https://github.com/chamuka-inc/waypoint/releases/latest';
-const releasePage = 'https://github.com/chamuka-inc/waypoint/releases/tag/';
+const endpoint = 'https://github.com/chamuka-labs/chamuka-waypoint/releases/latest';
+const releasePage = 'https://github.com/chamuka-labs/chamuka-waypoint/releases/tag/';
+const releaseTagPath = '/chamuka-labs/chamuka-waypoint/releases/tag/';
 const versionPattern = /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z.-]+))?$/;
 
 export function releaseTagFromURL(finalURL: string, sourceURL = endpoint): string {
   const final = new URL(finalURL), source = new URL(sourceURL);
-  if (final.origin !== source.origin || final.search || final.hash || !final.pathname.startsWith('/chamuka-inc/waypoint/releases/tag/')) throw new Error('Latest release did not resolve to a Waypoint release page.');
-  const tag = final.pathname.slice('/chamuka-inc/waypoint/releases/tag/'.length);
+  if (final.origin !== source.origin || final.search || final.hash || !final.pathname.startsWith(releaseTagPath)) throw new Error('Latest release did not resolve to a Waypoint release page.');
+  const tag = final.pathname.slice(releaseTagPath.length);
   if (!versionPattern.test(tag)) throw new Error('Latest release has an invalid version.');
   return tag;
 }
