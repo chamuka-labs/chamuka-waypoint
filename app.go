@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/chamuka-inc/waypoint/internal/waypoint"
+	"github.com/chamuka-labs/chamuka-waypoint/internal/waypoint"
 	"github.com/gen2brain/beeep"
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )

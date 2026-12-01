@@ -34,12 +34,12 @@ func TestFetchUpdate(t *testing.T) {
 		if r.Method != http.MethodHead || r.Header.Get("Authorization") != "" {
 			t.Error("release check must be a public HEAD request without credentials")
 		}
-		if r.URL.Path == "/chamuka-inc/waypoint/releases/latest" {
-			http.Redirect(w, r, "/chamuka-inc/waypoint/releases/tag/v0.4.0", http.StatusFound)
+		if r.URL.Path == "/chamuka-labs/chamuka-waypoint/releases/latest" {
+			http.Redirect(w, r, "/chamuka-labs/chamuka-waypoint/releases/tag/v0.4.0", http.StatusFound)
 		}
 	}))
 	defer server.Close()
-	info, err := fetchUpdate(context.Background(), server.Client(), server.URL+"/chamuka-inc/waypoint/releases/latest", "0.3.1")
+	info, err := fetchUpdate(context.Background(), server.Client(), server.URL+"/chamuka-labs/chamuka-waypoint/releases/latest", "0.3.1")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -50,12 +50,24 @@ func TestFetchUpdate(t *testing.T) {
 
 func TestFetchUpdateRejectsInvalidRelease(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/chamuka-inc/waypoint/releases/latest" {
-			http.Redirect(w, r, "/chamuka-inc/elsewhere/releases/tag/v0.4.0", http.StatusFound)
+		if r.URL.Path == "/chamuka-labs/chamuka-waypoint/releases/latest" {
+			http.Redirect(w, r, "/chamuka-labs/elsewhere/releases/tag/v0.4.0", http.StatusFound)
 		}
 	}))
 	defer server.Close()
-	if _, err := fetchUpdate(context.Background(), server.Client(), server.URL+"/chamuka-inc/waypoint/releases/latest", "0.3.1"); err == nil {
+	if _, err := fetchUpdate(context.Background(), server.Client(), server.URL+"/chamuka-labs/chamuka-waypoint/releases/latest", "0.3.1"); err == nil {
 		t.Fatal("unrelated release page must be rejected")
+	}
+}
+
+func TestFetchUpdateRejectsOldOrgPath(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/chamuka-labs/chamuka-waypoint/releases/latest" {
+			http.Redirect(w, r, "/chamuka-inc/waypoint/releases/tag/v0.4.0", http.StatusFound)
+		}
+	}))
+	defer server.Close()
+	if _, err := fetchUpdate(context.Background(), server.Client(), server.URL+"/chamuka-labs/chamuka-waypoint/releases/latest", "0.3.1"); err == nil {
+		t.Fatal("pre-rename chamuka-inc release path must no longer be accepted")
 	}
 }
